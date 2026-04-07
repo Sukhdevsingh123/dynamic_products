@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 
 const DynamicForm = ({ categoryId, onFormSubmit, initialData = {} }) => {
-  console.log('DynamicForm received categoryId:', categoryId); // Debug log
   const [categoryAttributes, setCategoryAttributes] = useState([]);
   const [formData, setFormData] = useState({});
   const [loading, setLoading] = useState(true);

@@ -29,8 +29,7 @@ export const AuthProvider = ({ children }) => {
         setIsAdmin(parsedUser.role === 'admin');
         apiService.setAuthToken(token);
       } catch (error) {
-        console.error('Error parsing saved user:', error);
-        logout();
+        throw error;
       }
     }
     setLoading(false);

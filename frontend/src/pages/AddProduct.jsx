@@ -21,7 +21,6 @@ const AddProduct = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-
   useEffect(() => {
     fetchCategories();
   }, []);
@@ -37,7 +36,6 @@ const AddProduct = () => {
     }
   };
 
-  // Handle basic info changes
   const handleBasicInfoChange = (field, value) => {
     if (field.includes('.')) {
       const [parent, child] = field.split('.');
@@ -86,7 +84,6 @@ const AddProduct = () => {
   };
 
   const handleDynamicFormSubmit = async (attributes) => {
-    console.log('Dynamic form submitted:', attributes); // Debug log
     if (!selectedCategory) {
       setError('Please select a category');
       return;

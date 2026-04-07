@@ -4,17 +4,14 @@ const User = require("../models/User");
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key-change-in-production";
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
 
-// Generate JWT token
 const generateToken = (userId) => {
   return jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 };
 
-// Register new user
 exports.register = async (req, res, next) => {
   try {
     const { name, email, password, role } = req.body;
 
-    // Check if user already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       return res.status(400).json({ 
@@ -23,11 +20,9 @@ exports.register = async (req, res, next) => {
       });
     }
 
-    // Only allow admin role creation if there's no existing admin or current user is admin
     let userRole = "user";
     if (role === "admin") {
       const adminCount = await User.countDocuments({ role: "admin" });
-      // First user can be admin, or needs proper authorization
       if (adminCount === 0) {
         userRole = "admin";
       }
@@ -55,12 +50,10 @@ exports.register = async (req, res, next) => {
   }
 };
 
-// Login user
 exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
-    // Find user and include password for comparison
     const user = await User.findOne({ email }).select("+password");
     if (!user) {
       return res.status(401).json({ 
@@ -69,7 +62,6 @@ exports.login = async (req, res, next) => {
       });
     }
 
-    // Check if user is active
     if (!user.isActive) {
       return res.status(401).json({ 
         success: false, 
@@ -77,7 +69,6 @@ exports.login = async (req, res, next) => {
       });
     }
 
-    // Compare password
     const isPasswordValid = await user.comparePassword(password);
     if (!isPasswordValid) {
       return res.status(401).json({ 
@@ -88,7 +79,6 @@ exports.login = async (req, res, next) => {
 
     const token = generateToken(user._id);
 
-    // Remove password from response
     const userResponse = user.toObject();
     delete userResponse.password;
 
@@ -105,7 +95,6 @@ exports.login = async (req, res, next) => {
   }
 };
 
-// Get current user
 exports.getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.userId);
@@ -125,7 +114,6 @@ exports.getMe = async (req, res, next) => {
   }
 };
 
-// Verify token middleware
 exports.authenticate = async (req, res, next) => {
   try {
     const token = req.headers.authorization?.replace("Bearer ", "");
@@ -167,7 +155,6 @@ exports.authenticate = async (req, res, next) => {
   }
 };
 
-// Admin only middleware
 exports.adminOnly = (req, res, next) => {
   if (req.user.role !== "admin") {
     return res.status(403).json({ 

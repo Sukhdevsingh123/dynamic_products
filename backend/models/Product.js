@@ -29,7 +29,6 @@ const ProductSchema = new mongoose.Schema({
   toObject: { virtuals: true }
 });
 
-// Virtual to map categoryId to category for frontend compatibility
 ProductSchema.virtual("category", {
   ref: "Category",
   localField: "categoryId",

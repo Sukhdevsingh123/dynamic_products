@@ -21,14 +21,11 @@ const SearchPage = () => {
     total: 0,
     pages: 0
   });
-
-
   useEffect(() => {
     fetchCategories();
     performSearch(); 
   }, []);
 
-  
   useEffect(() => {
     if (selectedCategory) {
       fetchAvailableFilters();
@@ -55,7 +52,7 @@ const SearchPage = () => {
         setCategories(response.data);
       }
     } catch (err) {
-      console.error('Failed to fetch categories:', err);
+      setCategories([]);
     }
   };
 
@@ -66,7 +63,7 @@ const SearchPage = () => {
         setAvailableFilters(response.data);
       }
     } catch (err) {
-      console.error('Failed to fetch filters:', err);
+      setAvailableFilters(null);
     }
   };
 
@@ -77,18 +74,11 @@ const SearchPage = () => {
         setSuggestions(response.data);
       }
     } catch (err) {
-      console.error('Failed to fetch suggestions:', err);
+      setSuggestions([]);
     }
   };
 
   const performSearch = async (page = 1) => {
-    console.log('Performing search with params:', {
-      query: searchQuery,
-      category: selectedCategory || undefined,
-      page,
-      limit: pagination.limit,
-      ...filters
-    }); // Debug log
     setLoading(true);
     setError('');
 
@@ -103,10 +93,7 @@ const SearchPage = () => {
 
       const response = await apiService.search(searchParams);
       
-      console.log('Search API response:', response); // Debug log
-      
       if (response.success) {
-        console.log('Setting products:', response.data.products); // Debug log
         setProducts(response.data.products);
         setPagination(response.data.pagination);
       } else {
@@ -250,7 +237,7 @@ const SearchPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-red-600 to-purple-600 bg-clip-text text-transparent">
                 Product Search
               </span>
             </h1>

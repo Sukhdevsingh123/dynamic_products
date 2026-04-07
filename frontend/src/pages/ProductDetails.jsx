@@ -158,7 +158,7 @@ const ProductDetails = () => {
   return (
     <div className="max-w-6xl mx-auto p-6">
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-8">
+        <div className="bg-gradient-to-r from-blue-600 to-red-700 text-white p-8">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
             <p className="text-blue-100">

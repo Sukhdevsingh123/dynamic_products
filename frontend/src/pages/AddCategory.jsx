@@ -1,5 +1,3 @@
-
-
 import React, { useState } from 'react';
 import apiService from '../services/api';
 
@@ -161,7 +159,6 @@ const AddCategory = () => {
       await apiService.createCategory(formData);
       setSuccess('Category created successfully!');
       
-      // Reset form
       setFormData({
         name: '',
         displayName: '',

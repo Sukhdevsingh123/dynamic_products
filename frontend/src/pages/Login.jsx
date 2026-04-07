@@ -118,22 +118,7 @@ const Login = () => {
           </div>
         </form>
 
-        <div className="mt-6">
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">
-                Demo credentials
-              </span>
-            </div>
-          </div>
-          {/* <div className="mt-4 text-center text-sm text-gray-600">
-            <p>Admin: admin@example.com / admin123</p>
-            <p>User: user@example.com / user123</p>
-          </div> */}
-        </div>
+     
       </div>
     </div>
   );

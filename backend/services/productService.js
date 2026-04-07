@@ -2,7 +2,6 @@ const Product = require("../models/Product");
 const Category = require("../models/Category");
 
 exports.createProduct = async (data) => {
-  // Transform frontend field names to backend schema
   const productData = {
     name: data.name,
     categoryId: data.category || data.categoryId,
@@ -23,7 +22,6 @@ exports.getProducts = async (query) => {
   if (categoryId) mongoQuery.categoryId = categoryId;
   if (status) mongoQuery.status = status;
   
-  // Handle text search
   if (search) {
     mongoQuery.$or = [
       { name: { $regex: search, $options: "i" } },
@@ -31,7 +29,6 @@ exports.getProducts = async (query) => {
     ];
   }
   
-  // Handle attribute filters
   Object.entries(attrFilters).forEach(([key, value]) => {
     if (value && value !== "") {
       mongoQuery[`attributes.${key}`] = value;
@@ -46,7 +43,6 @@ exports.getProducts = async (query) => {
 
   const total = await Product.countDocuments(mongoQuery);
 
-  // Transform products to match frontend expected format
   const transformedProducts = products.map(p => transformProduct(p));
 
   return {
@@ -80,7 +76,6 @@ exports.updateProduct = async (id, data) => {
     status: data.status
   };
   
-  // Remove undefined fields
   Object.keys(updateData).forEach(key => {
     if (updateData[key] === undefined) delete updateData[key];
   });
@@ -122,7 +117,6 @@ exports.getFilters = async (categoryId) => {
     });
   });
 
-  // Convert Sets to Arrays and format
   const formattedFilters = {};
   Object.keys(filters).forEach((k) => {
     formattedFilters[k] = {
@@ -134,7 +128,6 @@ exports.getFilters = async (categoryId) => {
   return formattedFilters;
 };
 
-// Helper function to transform product to frontend format
 function transformProduct(product) {
   const productObj = product.toObject ? product.toObject({ virtuals: true }) : product;
   
